@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Samsul & Jubaedah - A Netflix Wedding Story</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Undangan pernikahan Samsul & Jubaedah - A Netflix Wedding Story. 1 Januari 2026, Masjid Al Furqon, Bandung.">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-soft: #141414;
+      --accent: #e50914;    /* Netflix red */
+      --accent-soft: #b20710;
+      --text-main: #ffffff;
+      --text-muted: #b3b3b3;
+      --card-bg: #181818;
+      --border-soft: #333333;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ===== NAVBAR / HEADER ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0,0,0,0.1));
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-n {
+      width: 26px;
+      height: 36px;
+      background: linear-gradient(to bottom, #ff0000, #b20710);
+      border-radius: 3px;
+      position: relative;
+      box-shadow: 0 0 25px rgba(229, 9, 20, 0.7);
+    }
+
+    .logo-n::before,
+    .logo-n::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      width: 6px;
+      background: #000;
+      border-radius: 3px;
+    }
+
+    .logo-n::before {
+      left: 6px;
+    }
+
+    .logo-n::after {
+      right: 6px;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .logo-text span {
+      color: var(--accent);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 18px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-menu a {
+      color: var(--text-muted);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    /* ===== LAYOUT UTAMA ===== */
+    .page {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #431313 0, #000 55%);
+      color: var(--text-main);
+    }
+
+    .page-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 80px 16px 40px;
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .section-title {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 580px;
+    }
+
+    /* ===== HERO / COVER ===== */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-tagline {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-names {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-names span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-date-place {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-date-place strong {
+      color: var(--text-main);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(229, 9, 20, 0.65);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(229, 9, 20, 0.85);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.04);
+      transform: translateY(-1px);
+    }
+
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 7px 0 7px 12px;
+      border-color: transparent transparent transparent #fff;
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-poster {
+      background: radial-gradient(circle at top, #6b0000 0, #111 45%, #000 100%);
+      border-radius: 14px;
+      position: relative;
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .poster-photo {
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .poster-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .poster-inner {
+      border-radius: 10px;
+      background: linear-gradient(145deg, #2b0000, #000000);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 16px 18px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .poster-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .poster-badge {
+      background: rgba(255,255,255,0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.65rem;
+    }
+
+    .poster-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .poster-names {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .poster-tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .poster-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 0.68rem;
+    }
+
+    .poster-meta-item {
+      background: rgba(255,255,255,0.03);
+      border-radius: 7px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .poster-meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .poster-meta-value {
+      font-weight: 500;
+    }
+
+    .poster-footer {
+      margin-top: 16px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .age-badge {
+      border-radius: 4px;
+      padding: 4px 6px;
+      background: #f5f5f1;
+      color: #000;
+      font-weight: 600;
+      font-size: 0.7rem;
+    }
+
+    /* ===== COUNTDOWN ===== */
+    .countdown {
+      margin-top: 16px;
+      display: inline-flex;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .countdown-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .countdown-boxes {
+      display: flex;
+      gap: 8px;
+    }
+
+    .countdown-box {
+      background: rgba(0,0,0,0.5);
+      border-radius: 8px;
+      padding: 4px 8px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.08);
+      min-width: 46px;
+    }
+
+    .countdown-number {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .countdown-unit {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ===== ABOUT / SINOPSIS ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .about-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .about-text p + p {
+      margin-top: 10px;
+    }
+
+    .about-highlight {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #f5f5f5;
+    }
+
+    .about-highlight span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cast-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .cast-list li + li {
+      margin-top: 6px;
+    }
+
+    .cast-label {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* ===== EPISODES / ACARA ===== */
+    .episode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .episode-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 16px;
+      border: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .episode-tag {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 4px;
+    }
+
+    .episode-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .episode-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .episode-meta span {
+      color: var(--text-main);
+    }
+
+    .episode-footnote {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .episode-card .btn-ghost {
+      font-size: 0.75rem;
+      padding: 7px 12px;
+      letter-spacing: 0.12em;
+    }
+
+    /* MAP / LOKASI SECTION */
+    .maps-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .maps-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      background: #000;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 18px;
+    }
+
+    /* MUSIC PLAYER */
+    .music-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 12px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .music-title {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .music-meta {
+      margin-bottom: 6px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    /* TRAILER SECTION */
+    .trailer-wrapper {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .trailer-video {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      background: #000;
+    }
+
+    .trailer-video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .trailer-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* GALLERY SECTION */
+    .gallery-row {
+      margin-top: 20px;
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .gallery-row::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .gallery-row::-webkit-scrollbar-track {
+      background: #050505;
+    }
+
+    .gallery-row::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 999px;
+    }
+
+    .gallery-item {
+      flex: 0 0 auto;
+      width: 210px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 8px 10px 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-caption-title {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    /* RSVP */
+    .rsvp-center {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .rsvp-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .rsvp-center .btn-primary {
+      font-size: 0.8rem;
+      padding-inline: 22px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 26px 0 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero,
+      .about-grid,
+      .trailer-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 18px;
+      }
+
+      .hero-poster {
+        order: -1;
+      }
+
+      .page-inner {
+        padding-inline: 16px;
+        padding-top: 76px;
+      }
+
+      .navbar {
+        padding-inline: 14px;
+      }
+
+      .nav-menu {
+        display: none; /* simple: hide menu on mobile */
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .poster-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      section {
+        padding-block: 40px;
+      }
+
+      .gallery-item {
+        width: 170px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-n"></div>
+        <div class="logo-text"><span>N</span> WEDDING</div>
+      </div>
+      <nav class="nav-menu">
+        <a href="#hero">Home</a>
+        <a href="#about">Sinopsis</a>
+        <a href="#episodes">Acara</a>
+        <a href="#prewed">Prewed</a>
+        <a href="#trailer">Trailer</a>
+        <a href="#gallery">Galeri</a>
+        <a href="#lokasi">Lokasi</a>
+        <a href="#rsvp">RSVP</a>
+      </nav>
+    </header>
+
+    <main class="page-inner">
+      <!-- HERO / COVER -->
+      <section id="hero">
+        <div class="hero">
+          <div>
+            <div class="hero-tagline">A Netflix Wedding Story</div>
+            <h1 class="hero-title">
+              <span>Samsul</span> &amp; <span>Jubaedah</span>
+            </h1>
+            <div class="hero-subtitle">
+              Kisah cinta yang bertransformasi menjadi tayangan spesial,
+              <br>
+              hadir satu hari saja, <strong>langsung dari Bandung</strong>.
+            </div>
+
+            <div class="hero-names">
+              <span>Samsul</span> &amp; <span>Jubaedah</span>
+            </div>
+            <div class="hero-date-place">
+              <strong>1 Januari 2026</strong> &middot; Masjid Al Furqon, Bandung
+            </div>
+
+            <div class="hero-buttons">
+              <button class="btn btn-primary" onclick="document.getElementById('rsvp').scrollIntoView({behavior: 'smooth'})">
+                <span class="play-icon"></span>
+                RSVP Sekarang
+              </button>
+
+              <button class="btn btn-ghost" onclick="document.getElementById('trailer').scrollIntoView({behavior: 'smooth'})">
+                Tonton Trailer
+              </button>
+            </div>
+
+            <div class="hero-meta">
+              <div class="countdown">
+                <span class="countdown-label">Countdown</span>
+                <div class="countdown-boxes">
+                  <div class="countdown-box">
+                    <div class="countdown-number" id="cd-days">00</div>
+                    <div class="countdown-unit">Hari</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div class="countdown-number" id="cd-hours">00</div>
+                    <div class="countdown-unit">Jam</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div class="countdown-number" id="cd-mins">00</div>
+                    <div class="countdown-unit">Menit</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div class="countdown-number" id="cd-secs">00</div>
+                    <div class="countdown-unit">Detik</div>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 10px; font-size: 0.78rem; color: var(--text-muted);">
+                Streaming kebahagiaan hanya pada hari itu. Jangan sampai terlewat.
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-poster">
+            <div class="poster-photo">
+              <!-- Ganti src dengan foto prewed kamu -->
+              <img src="images/prewed-main.png" alt="Foto prewed Samsul &amp; Jubaedah">
+            </div>
+            <div class="poster-inner">
+              <div>
+                <div class="poster-top">
+                  <span>Netflix Original Wedding</span>
+                  <span class="poster-badge">Special Event</span>
+                </div>
+                <div class="poster-title">A Lifetime Season</div>
+                <div class="poster-names">Starring: Samsul &amp; Jubaedah</div>
+                <div class="poster-tagline">
+                  Dua hati, satu cerita. Satu hari yang mengubah seluruh
+                  musim kehidupan mereka.
+                </div>
+
+                <div class="poster-meta-grid">
+                  <div class="poster-meta-item">
+                    <div class="poster-meta-label">Tanggal</div>
+                    <div class="poster-meta-value">1 Jan 2026</div>
+                  </div>
+                  <div class="poster-meta-item">
+                    <div class="poster-meta-label">Kota</div>
+                    <div class="poster-meta-value">Bandung</div>
+                  </div>
+                  <div class="poster-meta-item">
+                    <div class="poster-meta-label">Venue</div>
+                    <div class="poster-meta-value">Masjid Al Furqon</div>
+                  </div>
+                  <div class="poster-meta-item">
+                    <div class="poster-meta-label">Durasi</div>
+                    <div class="poster-meta-value">&infin;</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="poster-footer">
+                <div>
+                  <span class="age-badge">ALL</span>
+                  &nbsp; Cocok untuk semua kalangan penonton (keluarga & sahabat).
+                </div>
+                <div>
+                  #SamsulJubaedah <span>&middot;</span> #ANetflixWeddingStory
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT / SINOPSIS -->
+      <section id="about">
+        <div class="section-title">Sinopsis</div>
+        <div class="section-heading">Tentang Kisah Ini</div>
+        <p class="section-sub">
+          Setiap cerita cinta punya jalan yang panjang. Beberapa ditulis singkat,
+          beberapa dibuat berseri. Kisah Samsul &amp; Jubaedah akhirnya sampai ke
+          episode baru yang paling dinanti: <strong>pernikahan</strong>.
+        </p>
+
+        <div class="about-grid" style="margin-top: 20px;">
+          <div class="about-card">
+            <div class="about-text">
+              <p>
+                Dalam musim-musim sebelumnya, mereka melewati banyak adegan:
+                tawa, perbedaan, rencana, dan doa yang tak pernah putus.
+              </p>
+              <p>
+                Kini, mereka mengundang Bapak/Ibu/Saudara/i untuk menjadi
+                bagian dari <strong>penayangan perdana</strong> babak baru ini,
+                sebagai saksi janji yang terucap dan doa yang dipanjatkan.
+              </p>
+              <p class="about-highlight">
+                Kehadiran <span>Anda</span> adalah peran penting dalam episode
+                spesial ini.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <div class="section-title" style="margin-bottom: 6px;">Cast</div>
+            <ul class="cast-list">
+              <li><span class="cast-label">Pemeran Utama:</span> Samsul &amp; Jubaedah</li>
+              <li><span class="cast-label">Disutradarai oleh:</span> Takdir &amp; Doa</li>
+              <li><span class="cast-label">Diproduseri oleh:</span> Kedua Orang Tua</li>
+              <li><span class="cast-label">Genre:</span> Romance, Family, Lifetime</li>
+            </ul>
+
+            <div style="margin-top: 16px; font-size: 0.85rem; color: var(--text-muted);">
+              Dresscode: nuansa rapi & sopan, silakan menyesuaikan.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EPISODES / ACARA -->
+      <section id="episodes">
+        <div class="section-title">Episode List</div>
+        <div class="section-heading">Jadwal Acara</div>
+        <p class="section-sub">
+          Seperti serial favorit, hari bahagia ini terbagi dalam beberapa episode.
+          Silakan sesuaikan kehadiran Anda dengan jadwal berikut.
+        </p>
+
+        <div class="episode-grid">
+          <div class="episode-card">
+            <div class="episode-tag">Episode 1</div>
+            <div class="episode-title">Akad Nikah</div>
+            <div class="episode-meta">
+              <span>Masjid Al Furqon</span> &middot; Bandung
+              <br>
+              Waktu: <span>Pagi (detail jam dapat disesuaikan)</span>
+            </div>
+            <div class="episode-footnote">
+              Momen sakral penyatuan janji di hadapan keluarga, saksi, dan tentunya Sang Maha Kuasa.
+            </div>
+            <button class="btn btn-ghost" onclick="document.getElementById('lokasi').scrollIntoView({behavior:'smooth'})">
+              Lihat Lokasi
+            </button>
+          </div>
+
+          <div class="episode-card">
+            <div class="episode-tag">Episode 2</div>
+            <div class="episode-title">Resepsi</div>
+            <div class="episode-meta">
+              <span>Area Masjid / Gedung Terkait</span>
+              <br>
+              Waktu: <span>Setelah akad (jam menyesuaikan)</span>
+            </div>
+            <div class="episode-footnote">
+              Sesi berbagi kebahagiaan, ucapan, dan foto bersama pemeran utama.
+            </div>
+            <button class="btn btn-ghost" onclick="document.getElementById('rsvp').scrollIntoView({behavior:'smooth'})">
+              Konfirmasi Kehadiran
+            </button>
+          </div>
+
+          <div class="episode-card">
+            <div class="episode-tag">Episode 3</div>
+            <div class="episode-title">Doa &amp; Harapan</div>
+            <div class="episode-meta">
+              <span>Dimanapun Anda Berada</span>
+              <br>
+              Waktu: <span>Sepanjang hari</span>
+            </div>
+            <div class="episode-footnote">
+              Jika tidak dapat hadir, doa terbaik Anda adalah hadiah yang sangat berharga bagi kami.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PREWED SECTION -->
+      <section id="prewed">
+        <div class="section-title">Prewed</div>
+        <div class="section-heading">Potret Cinta</div>
+        <p class="section-sub">
+          Beberapa cuplikan momen sebelum hari H, direkam sebagai pengantar
+          menuju episode utama pernikahan Samsul &amp; Jubaedah.
+        </p>
+
+        <div class="about-card" style="margin-top: 20px;">
+          <img src="images/prewed-main.png" alt="Foto prewed utama Samsul &amp; Jubaedah">
+          <div style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">
+            Ganti gambar ini dengan foto prewed favorit kalian untuk menjadikannya poster utama ala Netflix.
+          </div>
+        </div>
+      </section>
+
+      <!-- TRAILER SECTION -->
+      <section id="trailer">
+        <div class="section-title">Trailer</div>
+        <div class="section-heading">Official Wedding Trailer</div>
+        <p class="section-sub">
+          Jika kalian memiliki video prewed atau wedding trailer, bagian ini bisa diisi
+          dengan video dari YouTube atau platform lain. Tinggal ganti link embed-nya.
+        </p>
+
+        <div class="trailer-wrapper">
+          <div class="trailer-video">
+            <!-- Ganti src berikut dengan link embed YouTube kalian -->
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_KAMU"
+              title="Wedding Trailer Samsul &amp; Jubaedah"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="about-card">
+            <div class="trailer-note">
+              <p>
+                Untuk mengganti trailer:
+              </p>
+              <ol style="margin-top: 8px; padding-left: 18px; font-size: 0.88rem;">
+                <li>Buka video di YouTube.</li>
+                <li>Pilih <strong>Bagikan &gt; Sematkan (Embed)</strong>.</li>
+                <li>Copy ID video (bagian setelah <code>watch?v=</code>).</li>
+                <li>Ganti <code>VIDEO_ID_KAMU</code> di kode iframe ini.</li>
+              </ol>
+              <p style="margin-top: 10px;">
+                Seketika halaman undangan berubah jadi seperti halaman film favorit
+                kalian sendiri.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY SECTION -->
+      <section id="gallery">
+        <div class="section-title">Galeri</div>
+        <div class="section-heading">Season Highlights</div>
+        <p class="section-sub">
+          Deretan momen yang tersusun seperti deretan judul di beranda Netflix.
+          Silakan ganti gambar-gambar berikut dengan foto prewed, engagement,
+          atau kenangan kalian.
+        </p>
+
+        <div class="gallery-row">
+          <div class="gallery-item">
+            <img src="images/gallery-1.png" alt="Galeri 1">
+            <div class="gallery-caption">
+              <div class="gallery-caption-title">Episode: First Meet</div>
+              <div>Di sinilah semuanya dimulai.</div>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="images/gallery-2.png" alt="Galeri 2">
+            <div class="gallery-caption">
+              <div class="gallery-caption-title">Episode: The Journey</div>
+              <div>Perjalanan panjang penuh cerita dan tawa.</div>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="images/gallery-3.png" alt="Galeri 3">
+            <div class="gallery-caption">
+              <div class="gallery-caption-title">Episode: The Proposal</div>
+              <div>Babak baru yang mengubah segalanya.</div>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="images/gallery-4.png" alt="Galeri 4">
+            <div class="gallery-caption">
+              <div class="gallery-caption-title">Episode: Forever</div>
+              <div>Menuju hari di mana janji diucapkan.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOKASI / MAPS -->
+      <section id="lokasi">
+        <div class="section-title">Lokasi</div>
+        <div class="section-heading">Masjid Al Furqon, Bandung</div>
+        <p class="section-sub">
+          Anda dapat menggunakan aplikasi Maps untuk langsung menuju lokasi acara.
+          Klik tombol di bawah untuk membuka rute.
+        </p>
+
+        <div style="margin-top: 18px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr); gap: 20px;">
+          <div>
+            <div class="maps-note">
+              📍 <strong>Alamat singkat:</strong> Masjid Al Furqon, Bandung  
+              (Silakan sesuaikan detail alamat jika diperlukan.)
+            </div>
+
+            <div class="maps-frame">
+              <div>
+                <p>
+                  Di sini bisa diisi embed Google Maps (iframe) jika kamu sudah
+                  punya link embed resminya.
+                </p>
+                <p style="margin-top: 10px; font-size: 0.85rem;">
+                  Untuk sementara, gunakan tombol di samping untuk membuka Maps.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <button class="btn btn-primary"
+              onclick="window.open('https://www.google.com/maps/search/?api=1&query=Masjid+Al+Furqon+Bandung','_blank')">
+              Buka di Google Maps
+            </button>
+
+            <div class="music-card">
+              <div class="music-meta">🎵 Original Soundtrack</div>
+              <div class="music-title">I Wanna Grow Old With You</div>
+              <div class="music-meta" style="margin-bottom: 4px;">Silakan gunakan file audio yang kamu miliki secara legal.</div>
+              <!-- Ganti src dengan file lagu kamu sendiri -->
+              <audio controls>
+                <!-- Contoh: letakkan file mp3 di folder /music dan ganti src di bawah -->
+                <source src="music/i-wanna-grow-old-with-you.mp3" type="audio/mpeg">
+                Browser Anda tidak mendukung pemutar audio.
+              </audio>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RSVP -->
+      <section id="rsvp">
+        <div class="section-title">RSVP</div>
+        <div class="section-heading">Konfirmasi Kehadiran</div>
+        <p class="section-sub">
+          Untuk membantu kami menyiapkan acara dengan lebih baik, mohon konfirmasi
+          kehadiran Anda melalui tombol berikut.
+        </p>
+
+        <div class="rsvp-center">
+          <p class="rsvp-text">
+            Klik tombol di bawah untuk mengirim konfirmasi via WhatsApp (Anda bisa edit
+            nomor dan teks pesannya di kode).
+          </p>
+          <button class="btn btn-primary"
+            onclick="window.open('https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20untuk%20acara%20pernikahan%20Samsul%20%26%20Jubaedah%20pada%201%20Januari%202026.','_blank')">
+            Konfirmasi via WhatsApp
+          </button>
+        </div>
+      </section>
+
+      <footer>
+        Terima kasih atas doa dan kehadiran Anda.
+        <br>
+        <span>Samsul &amp; Jubaedah</span> &middot; 1 Januari 2026 &middot; Masjid Al Furqon, Bandung
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // COUNTDOWN TIMER
+    // Atur tanggal target sesuai kebutuhan (di sini: 1 Jan 2026, 00:00 WIB)
+    const targetDate = new Date("2026-01-01T00:00:00+07:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const daysEl  = document.getElementById("cd-days");
+      const hoursEl = document.getElementById("cd-hours");
+      const minsEl  = document.getElementById("cd-mins");
+      const secsEl  = document.getElementById("cd-secs");
+
+      if (distance <= 0) {
+        daysEl.textContent  = "00";
+        hoursEl.textContent = "00";
+        minsEl.textContent  = "00";
+        secsEl.textContent  = "00";
+        return;
+      }
+
+      const days  = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins  = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const secs  = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent  = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minsEl.textContent  = String(mins).padStart(2, "0");
+      secsEl.textContent  = String(secs).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
